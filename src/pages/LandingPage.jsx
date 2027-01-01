@@ -5,9 +5,9 @@ import CyberSculpture from "../components/CyberSculpture";
 import { Typewriter } from "../components/Fx";
 
 const ROLE_WORDS = [
-  "Web & AI Developer",
+  "AI & Full-Stack Engineer",
+  "Agentic AI Builder",
   "Mobile App Engineer",
-  "UI/UX Designer",
   "CSE · AI & Robotics",
 ];
 
@@ -126,8 +126,8 @@ const LandingPage = () => {
         {/* Left: Manifesto bio + live rotating Typewriter */}
         <div className="space-y-2.5">
           <p className="text-sm font-light text-neutral-400 leading-relaxed max-w-sm">
-            Crafting AI-driven web platforms, native &amp; Flutter mobile apps, and refined
-            interfaces at <span className="text-neutral-200 font-normal">VIT Chennai</span>.
+            Building full-stack AI platforms, FastAPI &amp; PyTorch pipelines, and Flutter/Kotlin
+            mobile apps at <span className="text-neutral-200 font-normal">VIT Chennai</span>.
           </p>
           <p className="font-mono text-xs sm:text-sm text-cyan-300 h-5 flex items-center">
             <span className="text-neutral-600 mr-1.5">&gt;</span>

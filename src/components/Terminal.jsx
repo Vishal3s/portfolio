@@ -2,32 +2,43 @@ import React, { useEffect, useRef, useState } from "react";
 
 const FILES = {
   whoami: [
-    "Vishal E S — B.Tech CSE (AI & Robotics) @ VIT Chennai",
-    "Builds AI web apps, Flutter & native Android apps, and Figma UIs.",
+    "Vishal E S — Final-year B.Tech CSE (AI & Robotics) @ VIT Chennai",
+    "Agentic AI Intern alum (Kavi India) · Approved Patent holder.",
+  ],
+  experience: [
+    "Kavi India · Agentic AI Intern (Mar 2025 – Jun 2025)",
+    "  FastAPI, LLMs, OCR, PyMuPDF PDF-to-data pipelines & Google Sheets sync.",
+  ],
+  patent: [
+    "Approved Patent — Home Assistance System for Hearing and Speech Impaired Users",
+    "Runner-up — DataSprint 24h Hackathon (Wellify) & WebSphere Hackathon",
+    "8th / 90+ Teams — V-Vortex '26 Hackathon (TrustGrid)",
+    "Subject Topper — Grade 12 Computer Science (91.8% CBSE)",
   ],
   apps: [
     "1. Spendemic   (Flutter · Android) — offline-first AI finance, trips & OCR",
     "2. Spotify Tap (Kotlin · Compose)  — invisible edge double-tap overlay",
   ],
   projects: [
-    "1. ArthroSense – AI joint health & biomechanics web platform",
-    "2. NotAlone    – anonymous cybersecurity awareness community",
-    "3. Surviwise   – disaster tracker + emergency cyber contacts",
-    "4. Lohar       – surgical instruments e-commerce UI (Figma)",
-    "5. TourEase    – tourism website UI (Figma)",
+    "1. ArthroSense AI [LIVE] — https://arthrosense.netlify.app/",
+    "2. Velai                 — AI job scraper & FAISS resume matcher",
+    "3. TrustGrid             — Polygon blockchain + RFID/OpenCV IoT security",
+    "4. Wellify               — AI corporate wellness (DataSprint Runner-up)",
+    "5. Lohar                 — surgical instruments e-commerce UI (Figma)",
+    "6. TourEase              — tourism website UI (Figma)",
   ],
   skills: [
+    "ai/ml    : PyTorch · LLMs · Agentic AI · RAG · LangChain · MediaPipe · FAISS · OCR",
+    "backend  : FastAPI · React · Node.js · REST APIs · Docker · OpenCV · PyMuPDF",
     "mobile   : Flutter · Dart · Kotlin · Jetpack Compose · Android",
-    "web      : React · Tailwind CSS · Three.js · HTML · CSS",
-    "langs    : Python · Java · C · C++",
-    "design   : Figma · UI/UX · Git · GitHub · Vercel · Clerk",
-    "core     : DSA · OOP · Problem Solving",
+    "langs    : Python · Java · C++ · C · SQL · JavaScript · TypeScript · HTML · CSS",
+    "data/ops : PostgreSQL · SQLite · Supabase · ChromaDB · Ollama · Gemini API · Polygon",
   ],
   education: [
-    "VIT Chennai · B.Tech CSE (AI & Robotics) · CGPA 8.64 · exp. May 2027",
-    "St. Britto's Academy · HSC 91.8% · 2023",
+    "VIT Chennai · B.Tech CSE (AI & Robotics) · CGPA 8.58/10 · 2023–2027",
+    "St. Britto's Academy · Grade 12 CBSE 91.8% · Subject Topper (CS) · 2023",
   ],
-  resume: ["PDF ready — click 'Resume' in the top bar or inside the Journey strip."],
+  resume: ["Updated PDF ready — click 'Resume' in the top bar or inside the Journey strip."],
   contact: ["email : vishal.e.s123@gmail.com", "github: github.com/Vishal3s"],
   coffee: ["☕ brewing... done. Productivity +42%"],
 };
@@ -36,7 +47,7 @@ const HELP = ["commands: " + Object.keys(FILES).join(", ") + ", clear, help"];
 
 const Terminal = () => {
   const [lines, setLines] = useState([
-    { t: "vishal-os v2.0 — type 'help', 'apps', or 'projects'.", k: "sys" },
+    { t: "vishal-os v2.1 — type 'help', 'experience', 'patent', or 'projects'.", k: "sys" },
   ]);
   const [input, setInput] = useState("");
   const boxRef = useRef(null);
@@ -72,7 +83,7 @@ const Terminal = () => {
           <span className="ml-2 text-xs font-mono text-neutral-500">vishal@portfolio: ~</span>
         </div>
         <span className="text-[10px] font-mono text-neutral-600 hidden sm:inline">
-          try: apps · projects · skills
+          try: experience · patent · projects
         </span>
       </div>
       <div ref={boxRef} className="flex-1 overflow-y-auto p-4 font-mono text-xs sm:text-sm space-y-1.5">

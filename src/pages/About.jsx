@@ -28,13 +28,14 @@ const About = () => (
 
             <div className="space-y-3">
               <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
-                I'm <span className="text-white font-medium">Vishal</span>, a Computer Science
-                student specialising in <span className="text-cyan-300">AI &amp; Robotics</span>. I
-                build across the stack — from AI-driven web platforms and Figma design systems to
-                offline-first Flutter and native Kotlin Android apps.
+                I&apos;m <span className="text-white font-medium">Vishal</span>, a final-year B.Tech
+                CSE (<span className="text-cyan-300">AI &amp; Robotics</span>) student at VIT Chennai,
+                former Agentic AI Intern at <span className="text-white font-medium">Kavi India</span>,
+                and an <span className="text-cyan-300">Approved Patent</span> holder.
               </p>
               <p className="text-sm text-neutral-400 leading-relaxed">
-                I care about security, speed under real-world conditions, and clean visual craft.
+                I build production PyTorch, FastAPI, and LLM web platforms alongside offline-first
+                Flutter and native Kotlin Android apps.
               </p>
             </div>
           </div>
