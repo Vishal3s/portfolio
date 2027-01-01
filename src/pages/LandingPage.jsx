@@ -1,8 +1,10 @@
-import React, { useRef } from "react";
+import React, { Suspense, lazy, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { IconArrowDown, IconArrowRight, IconDownload } from "@tabler/icons-react";
-import CyberSculpture from "../components/CyberSculpture";
+import SculptureFallback from "../components/SculptureFallback";
 import { Typewriter } from "../components/Fx";
+
+const CyberSculpture = lazy(() => import("../components/CyberSculpture"));
 
 const ROLE_WORDS = [
   "AI & Full-Stack Engineer",
@@ -48,7 +50,13 @@ const LandingPage = () => {
         }
         className="pointer-events-none absolute inset-0 z-0 will-change-transform"
       >
-        <CyberSculpture />
+        {prefersReducedMotion ? (
+          <SculptureFallback />
+        ) : (
+          <Suspense fallback={<SculptureFallback />}>
+            <CyberSculpture />
+          </Suspense>
+        )}
       </motion.div>
 
       {/* Subtle radial contrast vignette behind headline & bottom seam fade */}

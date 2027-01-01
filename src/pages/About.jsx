@@ -13,13 +13,16 @@ const About = () => (
         {/* Tile 1: Portrait & Bio */}
         <Reveal className="lg:col-span-5">
           <div className="h-full rounded-3xl border border-white/10 bg-neutral-950 p-5 sm:p-6 flex flex-col gap-5">
-            <div className="relative h-56 sm:h-60 rounded-2xl overflow-hidden border border-white/10 bg-neutral-900">
+            <div className="group relative h-60 sm:h-64 rounded-2xl overflow-hidden border border-white/10 bg-neutral-950">
               <img
                 src={`${process.env.PUBLIC_URL}/img1.png`}
                 alt="Vishal E S"
-                className="w-full h-full object-cover scale-[1.45] origin-[50%_60%] object-[50%_58%]"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover scale-[1.68] origin-[50%_58%] object-[50%_56%] contrast-[1.08] saturate-[0.72] brightness-[0.9] group-hover:saturate-100 group-hover:brightness-100 transition-all duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(0,0,0,0.75)_100%)]" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
               <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/15 bg-black/65 backdrop-blur-md font-mono text-[11px] text-neutral-200">
                 <IconMapPin size={12} className="text-cyan-400" />
                 VIT Chennai · AI &amp; Robotics
