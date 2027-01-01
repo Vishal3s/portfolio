@@ -25,7 +25,8 @@ const FILES = {
     "3. TrustGrid             — Polygon blockchain + RFID/OpenCV IoT security",
     "4. Wellify               — AI corporate wellness (DataSprint Runner-up)",
     "5. Lohar                 — surgical instruments e-commerce UI (Figma)",
-    "6. TourEase              — tourism website UI (Figma)",
+    "6. SurviWise             — disaster & emergency contacts UI (Figma)",
+    "7. TourEase              — TTDC tourism website UI (Figma)",
   ],
   skills: [
     "ai/ml    : PyTorch · LLMs · Agentic AI · RAG · LangChain · MediaPipe · FAISS · OCR",
