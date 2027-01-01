@@ -26,7 +26,7 @@ const FILES = {
     "4. Wellify               — AI corporate wellness (DataSprint Runner-up)",
     "5. Lohar                 — surgical instruments e-commerce UI (Figma)",
     "6. SurviWise             — disaster & emergency contacts UI (Figma)",
-    "7. TourEase              — TTDC tourism website UI (Figma)",
+    "7. TourEase              — editorial tourism prototype (Figma)",
   ],
   skills: [
     "ai/ml    : PyTorch · LLMs · Agentic AI · RAG · LangChain · MediaPipe · FAISS · OCR",
