@@ -1,40 +1,162 @@
-import React from "react";
-import { InfiniteMovingCards } from "../components/InfiniteMovingCards";
+import React, { useState } from "react";
+import { motion } from "motion/react";
+import {
+  IconActivityHeartbeat,
+  IconAlertTriangle,
+  IconArrowUpRight,
+  IconPlane,
+  IconShieldLock,
+  IconStethoscope,
+} from "@tabler/icons-react";
+import { Reveal, SectionTitle } from "../components/Fx";
+import { WEB_AND_DESIGN_WORK } from "../data/portfolioData";
 
-const projects = [
-  {
-    quote: "A React-based portfolio with a 3D animated hero section using @react-three/fiber.",
-    name: "3D Portfolio Hero",
-    title: "React, Three.js, Tailwind CSS",
-    link: "https://github.com/yourusername/3d-portfolio-hero",
-  },
-  {
-    quote: "A clean, minimal blog platform with markdown support and dark mode.",
-    name: "Minimal Blog",
-    title: "React, Tailwind CSS",
-    link: "https://github.com/yourusername/minimal-blog",
-  },
-  {
-    quote: "A web-based interactive resume with PDF preview and download.",
-    name: "Interactive Resume",
-    title: "React, PDF.js, Tailwind CSS",
-    link: "https://github.com/yourusername/interactive-resume",
-  },
-];
+const FILTERS = ["All", "Web", "UI/UX"];
 
-const Projects = () => (
-  <section className="py-20 bg-black text-white">
-    <div className="max-w-6xl mx-auto px-4">
-      <h2 className="text-3xl font-bold mb-8 text-center text-accent">Projects</h2>
-      <InfiniteMovingCards
-        items={projects}
-        direction="left"
-        speed="normal"
-        pauseOnHover={true}
-        className="dark"
-      />
-    </div>
-  </section>
-);
+const ICON_MAP = {
+  activity: IconActivityHeartbeat,
+  shield: IconShieldLock,
+  alert: IconAlertTriangle,
+  stethoscope: IconStethoscope,
+  plane: IconPlane,
+};
 
-export default Projects; 
+const Projects = () => {
+  const [filter, setFilter] = useState("All");
+
+  const filtered =
+    filter === "All"
+      ? WEB_AND_DESIGN_WORK
+      : WEB_AND_DESIGN_WORK.filter((item) => item.category === filter);
+
+  return (
+    <section className="py-24 bg-black text-white px-6 border-t border-white/5">
+      <div className="max-w-6xl mx-auto">
+        <SectionTitle kicker="01 / web & design" title="Selected work" />
+
+        {/* Category Filter Pills */}
+        <div className="flex justify-center mb-12">
+          <div className="inline-flex items-center gap-1 p-1 rounded-full border border-white/10 bg-neutral-950">
+            {FILTERS.map((cat) => {
+              const active = filter === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setFilter(cat)}
+                  className={`relative px-5 py-1.5 rounded-full text-xs sm:text-sm transition-colors ${
+                    active ? "text-black font-medium" : "text-neutral-400 hover:text-white"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="work-filter"
+                      transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-white"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Editorial Grid */}
+        <div className="grid md:grid-cols-2 gap-5">
+          {filtered.map((p, i) => {
+            const Icon = ICON_MAP[p.iconKey] || IconActivityHeartbeat;
+            const spanFull = p.featured && (filter === "All" || filter === "Web");
+
+            return (
+              <Reveal
+                key={p.id}
+                delay={(i % 2) * 0.08}
+                className={spanFull ? "md:col-span-2" : ""}
+              >
+                <a
+                  href={p.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group relative block h-full rounded-3xl border border-white/10 bg-neutral-950 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/50 ${
+                    spanFull ? "p-8 sm:p-10" : "p-7"
+                  }`}
+                >
+                  <div
+                    className={`absolute inset-0 bg-gradient-to-br ${p.gradient} opacity-40 group-hover:opacity-100 transition-opacity duration-300`}
+                  />
+
+                  <div className={`relative ${spanFull ? "grid md:grid-cols-[1.35fr_0.65fr] gap-8 items-end" : ""}`}>
+                    <div>
+                      <div className="flex items-center justify-between gap-4 mb-6">
+                        <div className="flex items-center gap-3">
+                          <div className="w-11 h-11 rounded-2xl bg-white/[0.04] border border-white/15 flex items-center justify-center text-cyan-300">
+                            <Icon size={22} />
+                          </div>
+                          <div>
+                            <div className="font-mono text-[10px] uppercase tracking-widest text-cyan-400">
+                              {p.category}
+                              {spanFull ? " · Featured" : ""}
+                            </div>
+                            <div className="font-mono text-xs text-neutral-400">{p.subtitle}</div>
+                          </div>
+                        </div>
+                        {!spanFull && (
+                          <IconArrowUpRight className="text-neutral-500 group-hover:text-cyan-300 transition-colors shrink-0" />
+                        )}
+                      </div>
+
+                      <h3
+                        className={`font-display font-medium tracking-normal text-white mb-2.5 ${
+                          spanFull ? "text-3xl sm:text-4xl" : "text-2xl"
+                        }`}
+                      >
+                        {p.name}
+                      </h3>
+                      <p className="text-neutral-400 leading-relaxed mb-6 max-w-2xl">{p.desc}</p>
+
+                      <div className="flex flex-wrap gap-2">
+                        {p.tags.map((t) => (
+                          <span
+                            key={t}
+                            className="text-xs font-mono px-2.5 py-1 rounded-full bg-black/50 text-violet-200 border border-white/10"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {spanFull && (
+                      <div className="flex flex-col items-start md:items-end justify-between gap-6">
+                        <div className="grid grid-cols-2 gap-2 w-full md:w-auto">
+                          <div className="rounded-2xl border border-white/10 bg-black/40 px-4 py-3">
+                            <div className="font-mono text-[10px] uppercase text-neutral-500">
+                              Focus
+                            </div>
+                            <div className="text-sm text-white mt-0.5">Joint Analytics</div>
+                          </div>
+                          <div className="rounded-2xl border border-white/10 bg-black/40 px-4 py-3">
+                            <div className="font-mono text-[10px] uppercase text-neutral-500">
+                              Interface
+                            </div>
+                            <div className="text-sm text-cyan-300 mt-0.5">Clinical AI UI</div>
+                          </div>
+                        </div>
+                        <span className="inline-flex items-center gap-1.5 font-mono text-xs text-neutral-300 group-hover:text-cyan-300 transition-colors">
+                          View project <IconArrowUpRight size={16} />
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </a>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Projects;

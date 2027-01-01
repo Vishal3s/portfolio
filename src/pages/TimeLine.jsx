@@ -1,95 +1,77 @@
-"use client";
-import { useScroll, useTransform, motion } from "framer-motion";
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
+import { IconDownload, IconExternalLink } from "@tabler/icons-react";
+import { Reveal, SectionTitle } from "../components/Fx";
+import { TIMELINE } from "../data/portfolioData";
 
-export const Timeline = ({ data }) => {
-  const ref = useRef(null);
-  const containerRef = useRef(null);
-  const [height, setHeight] = useState(0);
+const TimeLine = () => (
+  <section className="py-24 bg-neutral-950 text-white px-6 border-t border-white/5">
+    <div className="max-w-6xl mx-auto">
+      <SectionTitle kicker="04 / journey" title="Milestones & credentials" />
 
-  useEffect(() => {
-    if (ref.current) {
-      const rect = ref.current.getBoundingClientRect();
-      setHeight(rect.height);
-    }
-  }, [ref]);
+      {/* Horizontal 5-node milestone strip on desktop */}
+      <div className="relative">
+        <div className="hidden lg:block absolute top-[22px] inset-x-6 h-px bg-gradient-to-r from-violet-500/40 via-cyan-400/50 to-emerald-400/40" />
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 10%", "end 50%"],
-  });
-
-  const heightTransform = useTransform(scrollYProgress, [0, 1], [0, height]);
-  const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
-
-  return (
-    <div
-      className="w-full bg-white dark:bg-neutral-950 font-sans md:px-10"
-      ref={containerRef}
-    >
-      <div className="max-w-5xl mx-auto py-10 md:py-20 flex flex-col items-center">
-        <h2 className="text-lg md:text-4xl mb-4 text-black dark:text-white max-w-4xl relative text-center">
-          My journey
-        </h2>
-        <p className="text-neutral-800 dark:text-neutral-300 max-w-4xl text-center">
-          This timeline showcases the key milestones and projects in my journey.
-        </p>
-      </div>
-      <div ref={ref} className="relative max-w-7xl mx-auto pb-20">
-        {data.map((item, index) => (
-          <div key={index} className="flex justify-start pt-10 md:pt-40 md:gap-10">
-            <div className="sticky flex flex-col md:flex-row z-40 items-center top-40 self-start max-w-xs lg:max-w-sm md:w-full">
-              <div className="h-10 absolute left-3 md:left-3 w-10 rounded-full bg-white dark:bg-black flex items-center justify-center">
-                <div className="h-4 w-4 rounded-full bg-neutral-200 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 p-2" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {TIMELINE.map((t, i) => (
+            <Reveal key={`${t.year}-${t.title}`} delay={i * 0.06}>
+              <div className="relative h-full rounded-2xl border border-white/10 bg-black/60 p-5 hover:border-cyan-400/40 transition-colors">
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.85)] ring-4 ring-neutral-950" />
+                  <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border border-violet-500/35 text-violet-300">
+                    {t.tag}
+                  </span>
+                </div>
+                <div className="font-mono text-xs text-cyan-400 mb-1">{t.year}</div>
+                <h3 className="font-display text-lg font-medium tracking-normal text-white">
+                  {t.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-400 mt-1.5 leading-relaxed">
+                  {t.desc}
+                </p>
               </div>
-              <h3 className="hidden md:block text-xl md:pl-20 md:text-5xl font-bold text-neutral-500 dark:text-neutral-500 ">
-                {item.title}
-              </h3>
-            </div>
-            <div className="relative pl-20 pr-4 md:pl-4 w-full">
-              <h3 className="md:hidden block text-2xl mb-4 text-left font-bold text-neutral-500 dark:text-neutral-500">
-                {item.title}
-              </h3>
-              {item.content}{" "}
-            </div>
-          </div>
-        ))}
-        <div
-          style={{ height: height + "px" }}
-          className="absolute md:left-8 left-8 top-0 overflow-hidden w-[2px] bg-[linear-gradient(to_bottom,var(--tw-gradient-stops))] from-transparent from-[0%] via-neutral-200 dark:via-neutral-700 to-transparent to-[99%]  [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)] "
-        >
-          <motion.div
-            style={{ height: heightTransform, opacity: opacityTransform }}
-            className="absolute inset-x-0 top-0  w-[2px] bg-gradient-to-t from-purple-500 via-blue-500 to-transparent from-[0%] via-[10%] rounded-full"
-          />
+            </Reveal>
+          ))}
         </div>
       </div>
+
+      {/* Download-only Resume action bar (no embedded iframe) */}
+      <Reveal delay={0.18}>
+        <div className="mt-10 rounded-3xl border border-white/10 bg-gradient-to-br from-violet-950/35 via-black to-cyan-950/25 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <div className="font-mono text-xs text-cyan-400 uppercase tracking-widest mb-1.5">
+              Resume · One-page PDF
+            </div>
+            <h3 className="font-display text-2xl sm:text-3xl font-medium tracking-normal text-white">
+              Need the full summary?
+            </h3>
+            <p className="text-sm text-neutral-400 mt-1">
+              B.Tech CSE (AI &amp; Robotics) · VIT Chennai · Expected May 2027
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href={`${process.env.PUBLIC_URL}/resume.pdf`}
+              download
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-black text-sm font-medium hover:bg-cyan-300 transition-colors"
+            >
+              <IconDownload size={16} />
+              Download PDF
+            </a>
+            <a
+              href={`${process.env.PUBLIC_URL}/resume.pdf`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-white text-sm hover:border-cyan-400 hover:text-cyan-300 transition-colors"
+            >
+              Open PDF
+              <IconExternalLink size={15} />
+            </a>
+          </div>
+        </div>
+      </Reveal>
     </div>
-  );
-};
+  </section>
+);
 
-// Demo data for the timeline
-const timelineData = [
-  {
-    title: "Started my journey",
-    content: <p>Began learning web development and exploring new technologies.</p>,
-  },
-  {
-    title: "First Project",
-    content: <p>Completed my first full-stack project and deployed it online.</p>,
-  },
-  {
-    title: "Joined Aceternity",
-    content: <p>Started working at Aceternity, contributing to exciting projects.</p>,
-  },
-  {
-    title: "Ongoing Growth",
-    content: <p>Continuously learning and building new things every day!</p>,
-  },
-];
-
-const TimeLine = () => {
-  return <Timeline data={timelineData} />;
-};
-
-export default TimeLine; 
+export default TimeLine;

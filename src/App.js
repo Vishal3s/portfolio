@@ -1,14 +1,12 @@
 import React from "react";
 import { Routes, Route } from "react-router-dom";
-import HomePage from "./pages/HomePage";  // We'll create this
-import GooeyNavPage from './pages/GooeyNavPage';
+import HomePage from "./pages/HomePage";
 
 function App() {
   return (
-    <div className="dark bg-gray-900 text-white min-h-screen">
+    <div className="dark bg-black text-white min-h-screen">
       <Routes>
-        <Route path="*" element={<HomePage />} /> {/* Catch-all route */}
-        <Route path="/nav" element={<GooeyNavPage />} />
+        <Route path="*" element={<HomePage />} />
       </Routes>
     </div>
   );

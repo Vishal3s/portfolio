@@ -1,36 +1,110 @@
 import React from "react";
-
-const skills = [
-  "React",
-  "Tailwind CSS",
-  "Three.js",
-  "@react-three/fiber",
-  "JavaScript",
-  "HTML",
-  "CSS",
-  // Add more skills as needed
-];
+import { IconMapPin } from "@tabler/icons-react";
+import { CountUp, Reveal, SectionTitle } from "../components/Fx";
+import Terminal from "../components/Terminal";
+import { SKILL_GROUPS, STATS } from "../data/portfolioData";
 
 const About = () => (
-  <section className="py-20 bg-black text-white w-full">
-    <div className="w-full px-0 text-center">
-      <h2 className="text-3xl font-bold mb-4 text-accent">About Me</h2>
-      <p className="mb-6 text-gray-300">
-        {/* Customization: Replace with your own bio */}
-        I'm a passionate developer with a love for creative coding, design, and building interactive web experiences. I enjoy solving problems and learning new technologies.
-      </p>
-      <div className="flex flex-wrap justify-center gap-3 mb-10">
-        {skills.map((skill) => (
-          <span
-            key={skill}
-            className="px-3 py-1 rounded-full bg-gray-800 text-accent border border-accent text-sm font-medium shadow hover:bg-accent hover:text-white transition-colors duration-200"
-          >
-            {skill}
-          </span>
-        ))}
+  <section className="py-24 bg-black text-white w-full px-6 border-t border-white/5">
+    <div className="max-w-6xl mx-auto">
+      <SectionTitle kicker="03 / about" title="Identity & stack" />
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Tile 1: Portrait & Bio */}
+        <Reveal className="lg:col-span-5">
+          <div className="h-full rounded-3xl border border-white/10 bg-neutral-950 p-5 sm:p-6 flex flex-col gap-5">
+            <div className="relative h-56 sm:h-60 rounded-2xl overflow-hidden border border-white/10 bg-neutral-900">
+              <img
+                src={`${process.env.PUBLIC_URL}/img1.png`}
+                alt="Vishal E S"
+                className="w-full h-full object-cover scale-[1.45] origin-[50%_60%] object-[50%_58%]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+              <div className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-white/15 bg-black/65 backdrop-blur-md font-mono text-[11px] text-neutral-200">
+                <IconMapPin size={12} className="text-cyan-400" />
+                VIT Chennai · AI &amp; Robotics
+              </div>
+            </div>
+
+            <div className="space-y-3">
+              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed">
+                I'm <span className="text-white font-medium">Vishal</span>, a Computer Science
+                student specialising in <span className="text-cyan-300">AI &amp; Robotics</span>. I
+                build across the stack — from AI-driven web platforms and Figma design systems to
+                offline-first Flutter and native Kotlin Android apps.
+              </p>
+              <p className="text-sm text-neutral-400 leading-relaxed">
+                I care about security, speed under real-world conditions, and clean visual craft.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Tile 2: Upgraded Interactive Terminal */}
+        <Reveal delay={0.08} className="lg:col-span-7">
+          <div className="h-full rounded-3xl border border-white/10 bg-neutral-950 p-4 sm:p-5 flex flex-col">
+            <div className="flex items-center justify-between mb-3 px-1">
+              <span className="font-mono text-xs uppercase tracking-widest text-neutral-400">
+                Interactive shell
+              </span>
+              <span className="font-mono text-[11px] text-cyan-400">{"type \"help\""}</span>
+            </div>
+            <div className="flex-1">
+              <Terminal />
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Tile 3: Compact 2x2 Metrics */}
+        <Reveal delay={0.12} className="lg:col-span-4">
+          <div className="h-full grid grid-cols-2 gap-4">
+            {STATS.map((s) => (
+              <div
+                key={s.label}
+                className="rounded-3xl border border-white/10 bg-neutral-950 p-5 flex flex-col items-center justify-center text-center hover:border-cyan-400/40 transition-colors"
+              >
+                <div className="font-display text-3xl sm:text-4xl font-medium tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-300">
+                  {s.plain ? s.to : <CountUp to={s.to} decimals={s.decimals || 0} />}
+                </div>
+                <div className="font-mono text-[11px] text-neutral-500 mt-1.5 uppercase tracking-wider">
+                  {s.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* Tile 4: Categorized Stack Matrix */}
+        <Reveal delay={0.16} className="lg:col-span-8">
+          <div className="h-full rounded-3xl border border-white/10 bg-neutral-950 p-6 grid sm:grid-cols-2 gap-5">
+            {SKILL_GROUPS.map((g) => (
+              <div
+                key={g.title}
+                className="group relative rounded-2xl border border-white/10 bg-black/50 p-4 overflow-hidden"
+              >
+                <div
+                  className={`pointer-events-none absolute -top-10 -right-10 w-28 h-28 rounded-full blur-3xl bg-gradient-to-br ${g.glow} to-transparent opacity-50 group-hover:opacity-100 transition-opacity`}
+                />
+                <h3 className="relative font-mono text-xs uppercase tracking-widest text-neutral-400 mb-3">
+                  {g.title}
+                </h3>
+                <div className="relative flex flex-wrap gap-2">
+                  {g.items.map((item) => (
+                    <span
+                      key={item}
+                      className="px-2.5 py-1 rounded-full text-xs border border-white/10 bg-neutral-900 text-neutral-200 hover:border-cyan-400/60 hover:text-cyan-300 transition-colors"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </div>
   </section>
 );
 
-export default About; 
+export default About;
