@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import {
   IconArrowUpRight,
   IconBrandLetterboxd,
@@ -49,8 +50,16 @@ const About = () => (
 
             {/* Off the clock strip */}
             <div className="pt-4 mt-auto border-t border-white/10">
-              <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500 mb-3">
-                Off the clock
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
+                  Off the clock
+                </span>
+                <Link
+                  to={`${process.env.PUBLIC_URL || ""}/off-the-clock`}
+                  className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-cyan-400 hover:text-cyan-200 transition-colors"
+                >
+                  Live log →
+                </Link>
               </div>
               <div className="grid grid-cols-2 gap-2.5">
                 <a

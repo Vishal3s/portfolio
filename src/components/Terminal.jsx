@@ -40,11 +40,16 @@ const FILES = {
     "St. Britto's Academy · Grade 12 CBSE 91.8% · Subject Topper (CS) · 2023",
   ],
   resume: ["Updated PDF ready — click 'Resume' in the top bar or inside the Journey strip."],
+  offtheclock: [
+    "Live synced page: /off-the-clock (Letterboxd film diary + Strava profile)",
+    "Raw JSON feed   : /data/activity.json",
+  ],
   contact: [
     "email     : vishal.e.s123@gmail.com",
     "github    : github.com/Vishal3s",
     "letterboxd: letterboxd.com/vishal_e_s",
     "strava    : strava.com/athletes/117506454",
+    "live feed : /off-the-clock",
   ],
   coffee: ["☕ brewing... done. Productivity +42%"],
 };

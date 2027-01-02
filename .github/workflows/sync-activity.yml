@@ -1,0 +1,63 @@
+name: Sync Letterboxd & Strava Activity
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Sync Letterboxd & Strava feed
+        env:
+          STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
+          STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
+          STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
+        run: node scripts/sync-activity.mjs
+
+      - name: Check for activity.json changes
+        id: changes
+        run: |
+          if git diff --quiet public/data/activity.json && [ -z "$(git ls-files --others --exclude-standard public/data/activity.json)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit updated activity.json to main
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/activity.json
+          git commit -m "chore: sync Letterboxd & Strava activity"
+          git push origin main
+
+      - name: Install dependencies & build
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          npm ci
+          CI=false npm run build
+          cp build/index.html build/404.html
+
+      - name: Deploy updated build to gh-pages
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npx --yes gh-pages -d build -r "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" -u "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>" -m "chore: deploy synced activity feed"

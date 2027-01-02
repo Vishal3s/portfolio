@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 import { IconDownload } from "@tabler/icons-react";
 import { NAV_ITEMS } from "../data/portfolioData";
@@ -50,6 +51,12 @@ const Navbar = ({ activeId, onSelect }) => {
               </a>
             );
           })}
+          <Link
+            to={`${process.env.PUBLIC_URL || ""}/off-the-clock`}
+            className="hidden sm:inline-flex px-3.5 py-1.5 rounded-full text-sm text-cyan-300/90 hover:text-cyan-200 transition-colors"
+          >
+            Life
+          </Link>
         </nav>
 
         {/* Direct Resume download */}
