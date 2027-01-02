@@ -1,8 +1,13 @@
 import React from "react";
-import { IconMapPin } from "@tabler/icons-react";
+import {
+  IconArrowUpRight,
+  IconBrandLetterboxd,
+  IconBrandStrava,
+  IconMapPin,
+} from "@tabler/icons-react";
 import { CountUp, Reveal, SectionTitle } from "../components/Fx";
 import Terminal from "../components/Terminal";
-import { SKILL_GROUPS, STATS } from "../data/portfolioData";
+import { CONTACT_INFO, SKILL_GROUPS, STATS } from "../data/portfolioData";
 
 const About = () => (
   <section className="py-24 bg-black text-white w-full px-6 border-t border-white/5">
@@ -40,6 +45,54 @@ const About = () => (
                 I build production PyTorch, FastAPI, and LLM web platforms alongside offline-first
                 Flutter and native Kotlin Android apps.
               </p>
+            </div>
+
+            {/* Off the clock strip */}
+            <div className="pt-4 mt-auto border-t border-white/10">
+              <div className="font-mono text-[10px] uppercase tracking-widest text-neutral-500 mb-3">
+                Off the clock
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <a
+                  href={CONTACT_INFO.letterboxd}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-black/50 px-3 py-2.5 hover:border-[#00e054]/50 transition-colors"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <IconBrandLetterboxd size={18} className="text-[#00e054] shrink-0" />
+                    <div className="min-w-0">
+                      <div className="text-xs font-medium text-white truncate">Letterboxd</div>
+                      <div className="font-mono text-[10px] text-neutral-500 truncate">Film log</div>
+                    </div>
+                  </div>
+                  <IconArrowUpRight
+                    size={13}
+                    className="text-neutral-600 group-hover:text-[#00e054] transition-colors shrink-0"
+                  />
+                </a>
+
+                <a
+                  href={CONTACT_INFO.strava}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-2 rounded-2xl border border-white/10 bg-black/50 px-3 py-2.5 hover:border-[#fc4c02]/50 transition-colors"
+                >
+                  <div className="flex items-center gap-2 min-w-0">
+                    <IconBrandStrava size={18} className="text-[#fc4c02] shrink-0" />
+                    <div className="min-w-0">
+                      <div className="text-xs font-medium text-white truncate">Strava</div>
+                      <div className="font-mono text-[10px] text-neutral-500 truncate">
+                        Runs &amp; rides
+                      </div>
+                    </div>
+                  </div>
+                  <IconArrowUpRight
+                    size={13}
+                    className="text-neutral-600 group-hover:text-[#fc4c02] transition-colors shrink-0"
+                  />
+                </a>
+              </div>
             </div>
           </div>
         </Reveal>

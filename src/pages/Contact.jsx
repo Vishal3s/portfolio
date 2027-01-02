@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import {
   IconBrandGithub,
+  IconBrandLetterboxd,
   IconBrandLinkedin,
+  IconBrandStrava,
   IconMail,
   IconMapPin,
   IconPhone,
@@ -33,6 +35,20 @@ const SOCIALS = [
     icon: IconMail,
     style:
       "border-cyan-400/35 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-400 hover:text-black hover:border-cyan-400",
+  },
+  {
+    label: "Letterboxd",
+    href: CONTACT_INFO.letterboxd,
+    icon: IconBrandLetterboxd,
+    style:
+      "border-[#00e054]/35 bg-[#00e054]/10 text-[#4ade80] hover:bg-[#00e054] hover:text-black hover:border-[#00e054]",
+  },
+  {
+    label: "Strava",
+    href: CONTACT_INFO.strava,
+    icon: IconBrandStrava,
+    style:
+      "border-[#fc4c02]/35 bg-[#fc4c02]/10 text-[#ff783c] hover:bg-[#fc4c02] hover:text-white hover:border-[#fc4c02]",
   },
 ];
 

@@ -280,4 +280,6 @@ export const CONTACT_INFO = {
   location: "VIT Chennai, Tamil Nadu, India",
   github: "https://github.com/Vishal3s",
   linkedin: "https://www.linkedin.com/in/vishal-es-129934287/",
+  letterboxd: "https://letterboxd.com/vishal_e_s/",
+  strava: "https://www.strava.com/athletes/117506454",
 };

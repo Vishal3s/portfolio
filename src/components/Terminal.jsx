@@ -40,7 +40,12 @@ const FILES = {
     "St. Britto's Academy · Grade 12 CBSE 91.8% · Subject Topper (CS) · 2023",
   ],
   resume: ["Updated PDF ready — click 'Resume' in the top bar or inside the Journey strip."],
-  contact: ["email : vishal.e.s123@gmail.com", "github: github.com/Vishal3s"],
+  contact: [
+    "email     : vishal.e.s123@gmail.com",
+    "github    : github.com/Vishal3s",
+    "letterboxd: letterboxd.com/vishal_e_s",
+    "strava    : strava.com/athletes/117506454",
+  ],
   coffee: ["☕ brewing... done. Productivity +42%"],
 };
 
