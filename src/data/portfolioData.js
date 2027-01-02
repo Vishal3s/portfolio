@@ -244,31 +244,51 @@ export const TIMELINE = [
   {
     year: "2023",
     title: "St. Britto's Academy",
+    location: "Chennai · Grade 12 CBSE",
     desc: "91.8% CBSE · Subject Topper in Computer Science",
+    details:
+      "Graduated Grade 12 CBSE with 91.8% overall and earned Subject Topper in Computer Science, building the algorithmic foundation for engineering.",
+    highlights: ["91.8% CBSE", "CS Subject Topper"],
     tag: "School",
   },
   {
     year: "2023",
     title: "VIT Chennai",
+    location: "B.Tech CSE · AI & Robotics",
     desc: "B.Tech CSE (AI & Robotics) · 8.58 CGPA",
+    details:
+      "Pursuing B.Tech in Computer Science & Engineering specializing in AI and Robotics, maintaining an 8.58 / 10 CGPA with deep focus on ML, DSA, and systems.",
+    highlights: ["8.58 / 10 CGPA", "Expected May 2027"],
     tag: "College",
   },
   {
     year: "2025",
     title: "Kavi India",
+    location: "Agentic AI Intern · Mar–Jun 2025",
     desc: "Agentic AI Intern — FastAPI, LLMs, OCR & PyMuPDF",
+    details:
+      "Architected automated document-processing pipelines converting unstructured PDFs into structured operational records using FastAPI, LLMs, OCR, PyMuPDF, and Google Sheets API.",
+    highlights: ["FastAPI & LLMs", "Spatial OCR", "Google Sheets Sync"],
     tag: "Intern",
   },
   {
     year: "2025–26",
     title: "AI, Web & Hackathons",
+    location: "Production Platforms & Podiums",
     desc: "ArthroSense AI (Live), Velai, TrustGrid & DataSprint Runner-up",
+    details:
+      "Shipped ArthroSense AI live on Netlify, built Velai and TrustGrid (8th / 90+ at V-Vortex '26), and finished Runner-up at both DataSprint 24h (Wellify) and WebSphere.",
+    highlights: ["ArthroSense AI Live", "2× Hackathon Runner-up", "V-Vortex '26 Top 10"],
     tag: "AI & Web",
   },
   {
     year: "2026",
     title: "Patent & Mobile",
+    location: "Approved IP & Android Engineering",
     desc: "Approved Patent · Spendemic (Flutter) & Spotify Tap (Kotlin)",
+    details:
+      "Granted an Approved Patent for an assistive home system for hearing and speech impaired users, while shipping Spendemic (Flutter AI finance) and Spotify Tap (native Kotlin gesture overlay).",
+    highlights: ["Approved Patent", "Spendemic (Flutter)", "Spotify Tap (Kotlin)"],
     tag: "Mobile",
   },
 ];
